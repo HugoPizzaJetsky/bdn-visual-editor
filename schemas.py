@@ -1,7 +1,7 @@
 from pydantic import BaseModel
 from typing import Optional, List
 
-
+#aqui estao os formatos dos dados que entram pela API através de JSON
 class RedeSchema(BaseModel):
     nome: str
 

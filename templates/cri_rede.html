@@ -299,13 +299,17 @@
 </head>
 <body>
 
+    <!-- Painel do editor da rede -->
     <div class="painel-editor">
         <div class="barra-topo">
             <div class="lados-esquerdos">
+                <!-- Botão para voltar para a lista de redes -->
                 <a class="btn-voltar" href="/app">Voltar</a>
+                <!-- Salva o nome da rede que o usuário digitar -->
                 <input type="text" id="inputNomeRede" class="input-titulo-rede" value="{{ rede.nome }}" onblur="salvarNomeRede()">
             </div>
 
+            <!-- Botões da tela -->
             <div class="botoes-acoes">
                 <button class="btn-redondo-mais" onclick="abrirModalNovoNo()">+</button>
                 <button id="btnConectar" class="btn-acao" onclick="alternarModoConexao()">Conectar</button>
@@ -316,7 +320,9 @@
             </div>
         </div>
 
+        <!-- 5 colunas e setas transparentes-->
         <div class="container-colunas" id="containerColunas">
+            <!-- tag de svg esticada pelos dominios -->
             <svg id="svgLigacoes" class="svg-ligacoes">
                 <defs>
                     <marker id="seta-direita" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">
@@ -328,6 +334,7 @@
                 </defs>
             </svg>
 
+            <!-- Aqui comecam 5 div, 1 para cada domnio e o Jinja2 as preenche -->
             <div class="coluna-dominio" data-camada="ti">
                 <span class="titulo-coluna">Facilitadores de TI</span>
                 <div class="lista-nos-coluna">
@@ -375,6 +382,7 @@
         </div>
     </div>
 
+    <!-- Modal para novo nó -->
     <div id="modalNovoNo" class="modal-fundo">
         <div class="modal-caixa">
             <div class="modal-cabecalho">
@@ -405,6 +413,7 @@
         </div>
     </div>
 
+    <!-- Modal de exclusão -->
     <div id="modalConfirmarExclusao" class="modal-fundo">
         <div class="modal-caixa">
             <div class="modal-cabecalho">
@@ -419,6 +428,7 @@
         </div>
     </div>
 
+    <!-- Modal para detalhes do nó -->
     <div id="modalDetalhesNo" class="modal-fundo">
         <div class="modal-caixa">
             <div class="modal-cabecalho">
@@ -464,6 +474,12 @@
     </div>
 
     <script>
+        /* Todas as funções com async falam com a API em segundo plano com fetch + JSON
+        Como elementos HTML comuns (<div>) não desenham linhas diagonais entre si, sobrepusemos uma camada <svg>
+        transparente ocupando 100% da área das cinco colunas. Quando a página carrega ou é redimensionada, o JavaScript 
+        lê as coordenadas reais em pixels de cada nó na tela usando getBoundingClientRect(), calcula os pontos de ancoragem
+        nas bordas das caixas e insere elementos <line> vetoriais dentro do SVG com um marcador de seta (<marker>)
+        na extremidade.*/
         const redeId = {{ rede.id }};
 
         const ligacoes = [

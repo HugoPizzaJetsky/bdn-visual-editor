@@ -1,9 +1,9 @@
 from fastapi import APIRouter, Depends, Form, HTTPException
 from fastapi.responses import RedirectResponse
 from sqlalchemy.orm import Session
-from app.dependencias import pegar_sessao
-from app.modelos import Rede, No, Ligacao
-from app.schemas import RedeSchema, NoSchema, DetalhesNoSchema, LigacaoSchema, ImportarRedeSchema
+from dependencias import pegar_sessao
+from modelos import Rede, No, Ligacao
+from schemas import RedeSchema, NoSchema, DetalhesNoSchema, LigacaoSchema, ImportarRedeSchema
 
 rotas = APIRouter(prefix='/redes', tags=['rede'])
 
@@ -26,6 +26,8 @@ def filtrar_metadados_camada(camada: str, metrica: str = "", dono: str = "", pra
     return "", "", ""
 
 
+#rotas que devolvem apenas dados JSON ou um redirecionamento, o Jinja2 não é chamado aqui
+#nesta rota o FastAPI manda o navegador abrir /editor/{id}
 @rotas.post('/Criar_e_abrir')
 def criar_e_abrir(nome: str = Form(...), session: Session = Depends(pegar_sessao)):
     nova_rede = Rede(nome=nome)
@@ -33,7 +35,7 @@ def criar_e_abrir(nome: str = Form(...), session: Session = Depends(pegar_sessao
     session.commit()
     return RedirectResponse(url=f"/editor/{nova_rede.id}", status_code=303)
 
-
+#nas outras rotas o Javascript usa fetch() para enviar e receber dados JSON da API, sem sair da tela
 @rotas.put('/atualizar/{rede_id}')
 def atualizar_rede(rede_id: int, dados: RedeSchema, session: Session = Depends(pegar_sessao)):
     rede = session.query(Rede).filter(Rede.id == rede_id).first()

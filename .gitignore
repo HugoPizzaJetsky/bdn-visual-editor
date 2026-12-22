@@ -22,9 +22,4 @@ __pycache__/
 
 # Anotações
 *.md
-
-# Arquivos gerados pelo PyInstaller (.exe) e Inno Setup
-build/
-dist/
-instalador/
-*.spec
+*.txt

@@ -1,20 +1,10 @@
-#parte do instalavel#
-import os
-import sys
-
 from sqlalchemy import create_engine, Column, ForeignKey, String, Integer
 from sqlalchemy.orm import declarative_base
 
-#parte do instalavel#
-if getattr(sys, 'frozen', False):
-    pasta_app = os.path.dirname(sys.executable)
-else:
-    pasta_app = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-caminho_banco = os.path.join(pasta_app, 'banco.db')
-
-db = create_engine(f'sqlite:///{caminho_banco}')
+#abre o motor de conexão com o banco de dados SQLite e cria a base de dados se não existir
+db = create_engine(f'sqlite:///banco.db')
+#cria a classe mãe do SQLAlchemy, toda a classe que herda Base, é mapeada em uma tabela do banco de dados
 Base = declarative_base()
-
 
 class Rede(Base):
     __tablename__ = 'redes'
@@ -44,5 +34,5 @@ class Ligacao(Base):
     no_origem_id = Column(Integer, ForeignKey('nos.id'))
     no_destino_id = Column(Integer, ForeignKey('nos.id'))
 
-
+#roda na inicializacao e verifica se o banco e as tabelas existem, se nao existirem, cria
 Base.metadata.create_all(db)

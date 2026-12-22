@@ -182,9 +182,12 @@
 </head>
 <body>
 
+    <!--Exibe o botão de criar nova rede-->
     <div class="faixa-horizontal">
         <span class="texto-faixa">Iniciar nova rede</span>
 
+        <!--ao clicar em criar nova rede, é o único momento que faz um POST através de formulário nativo do HTML
+        diretamente para /redes/Criar_e_abrir-->
         <form action="/redes/Criar_e_abrir" method="POST" class="cartao-form">
             <input type="hidden" name="nome" value="Nova Rede">
             <button type="submit" class="btn-cartao-vertical">+</button>
@@ -192,12 +195,14 @@
         </form>
     </div>
 
+    <!--Exibe a lista de redes salvas-->
     <div class="secao-minhas-redes">
         <h2 class="titulo-minhas-redes">Minhas redes</h2>
 
         <div class="lista-cartoes-salvos">
             {% for rede in redes %}
             <div class="cartao-rede-salva">
+                <!--Ao clicar no cartão, o navegador faz um GET para /editor/{rede_id} do main.py e abre a rede-->
                 <a href="/editor/{{ rede.id }}" class="mini-thumbnail">RDB</a>
                 <div class="rodape-cartao">
                     <a href="/editor/{{ rede.id }}" class="nome-rede-salva">{{ rede.nome }}</a>
@@ -215,7 +220,10 @@
         </div>
     </div>
 
+    <!--Parte que cuida dos 3 pontinhos-->
     <script>
+
+        //Abre e fecha o menus de opções da forma que não de erro
         function alternarMenu(evento, redeId) {
             evento.stopPropagation();
             const menuAtual = document.getElementById('menu-' + redeId);
@@ -230,12 +238,16 @@
             }
         }
 
+        <!--Fecha o menu ao clicar fora dele-->
         window.onclick = function() {
             document.querySelectorAll('.menu-opcoes').forEach(menu => {
                 menu.classList.remove('ativo');
             });
         };
 
+        /*funções para duplicar e excluir que usam fetch como mensageiro já que não estão dentro de um form para o HTML
+        enviar algo para o servidor e são assincronas para nao travar a tela do usuario enquanto a requisição é processada
+        como forms só permite POST ou GET usasse o fetch e aguardamos até deletar, então atualiza a página*/
         async function duplicarRede(redeId) {
             const resposta = await fetch('/redes/duplicar/' + redeId, { method: 'POST' });
             if (resposta.ok) {

@@ -1,25 +1,18 @@
-#parte do instalavel#
-import os
-import sys
-
 from fastapi import FastAPI, Depends, Request
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.orm import Session
-from app.dependencias import pegar_sessao
-from app.modelos import Rede, No, Ligacao
-from app.rotas import rotas
+from dependencias import pegar_sessao
+from modelos import Rede, No, Ligacao
+from rotas import rotas
 
 app = FastAPI()
+templates = Jinja2Templates(directory="templates")
+
+#rotas de API / Lógica
 app.include_router(rotas)
 
-#parte do instalavel#
-if hasattr(sys, '_MEIPASS'):
-    pasta_templates = os.path.join(sys._MEIPASS, "app", "templates")
-else:
-    pasta_templates = os.path.join(os.path.dirname(os.path.abspath(__file__)), "templates")
-templates = Jinja2Templates(directory=pasta_templates)
-
-
+#rotas que devolve página HTML, buscam dados no banco e renderizam as páginas visuais
+#o request é o empacotamento das informações que o navegador envia para o servidor. É usado pelo Jinja2Templates para renderizar a página HTML
 @app.get("/app")
 def listar_redes_pagina(request: Request, session: Session = Depends(pegar_sessao)):
     redes_salvas = session.query(Rede).all()
